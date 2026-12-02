@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Loading</title>
+<!-- Pages serves one 404 page for the whole site: load the right build's index.html for the address. -->
+<script>
+  var base = '/action-flow-concept-demo';
+  var preview = base + '/concept-improvements/';
+  var target = location.pathname.indexOf(preview) === 0 ? preview : base + '/';
+  fetch(target + 'index.html')
+    .then(function (r) { return r.text(); })
+    .then(function (html) { document.open(); document.write(html); document.close(); });
+</script>
